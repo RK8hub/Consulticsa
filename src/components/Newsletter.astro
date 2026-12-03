@@ -1,0 +1,46 @@
+---
+---
+
+<section class="section bg-page">
+  <div class="wrap">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="eyebrow">Newsletter</p>
+      <h2 class="mt-3 text-[clamp(1.6rem,3vw,2.25rem)] leading-tight">
+        Suscríbete para recibir promociones y actualizaciones de nuestra cobertura
+      </h2>
+      <form data-newsletter class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <label for="newsletter-email" class="sr-only">Email</label>
+        <input
+          id="newsletter-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="tu@correo.com"
+          class="field flex-1"
+        />
+        <button type="submit" class="btn-primary shrink-0">Subscríbete</button>
+      </form>
+      <p data-newsletter-status role="status" aria-live="polite" class="mt-3 text-sm text-muted-foreground"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>("[data-newsletter]").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const input = form.querySelector<HTMLInputElement>('input[type="email"]');
+      if (!input || !input.reportValidity()) return;
+
+      const subject = "Suscripción a promociones y cobertura";
+      const body = `Quiero recibir promociones y actualizaciones de cobertura.\n\nEmail: ${input.value}`;
+      window.location.href = `mailto:ventas@consulticsa.net?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      const status = form.parentElement?.querySelector<HTMLElement>("[data-newsletter-status]");
+      if (status) {
+        status.textContent = "Se abrirá tu cliente de correo para completar la suscripción.";
+      }
+    });
+  });
+</script>

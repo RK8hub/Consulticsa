@@ -1,0 +1,150 @@
+---
+const municipios = [
+    "San Fernando",
+    "Jalapa",
+    "Ocotal",
+    "Wiwilí",
+    "Santa María de Pantasma",
+    "Jinotega",
+    "San Rafael del Norte",
+    "La Concordia",
+    "Ciudad Antigua",
+    "Quilalí",
+    "Telpaneca",
+    "San Juan del Río Coco",
+    "Totogalpa",
+    "Yalaguina",
+    "Monzote",
+    "Dipilto",
+    "Macuelizo",
+    "El Jicaro",
+    "Murra",
+    "Santa María",
+    "San Sebastián de Yali",
+    "Pueblo Nuevo",
+    "Condega",
+    "San Nicolás",
+    "La Trinidad",
+    "Villa Nueva",
+    "El Limón",
+    "Chichigalpa",
+    "Mulukuku",
+    "La Reynaga",
+    "Siuna",
+    "La Paz Centro",
+    "Nagarote",
+    "San Isidro",
+    "San Ramón",
+    "San Dionisio",
+    "Mateare",
+    "Villa del Carmen",
+    "San Rafael del Sur",
+    "El Crucero",
+    "La Libertad",
+    "Santo Domingo",
+    "Santo Tomás",
+    "San Pedro del Lóvago",
+    "Acoyapa",
+    "Villa Sandino",
+    "El Coral",
+    "La Gateada",
+    "Diriá",
+    "Nandaime",
+    "San Marcos",
+    "Diriamba",
+    "Jinotepe",
+    "El Rosario",
+    "La Paz de Oriente",
+    "Santa Teresa",
+    "La Conquista",
+    "Rivas",
+    "Cárdenas",
+    "San Jorge",
+    "Altagracia",
+    "Moyogalpa",
+    "Buenos Aires",
+    "Belén",
+    "Potosí",
+    "Tola",
+    "San Juan del Sur",
+    "San Pedro",
+    "Morrito",
+    "San Miguelito",
+    "El Almendro",
+    "San Carlos",
+    "Boca de Sábalos",
+    "El Castillo",
+    "Kukrahill",
+    "Corn Island",
+    "Laguna de Perlas",
+    "El Rama",
+    "El Ayote",
+];
+---
+
+<section class="section">
+    <div class="wrap">
+        <div
+            id="mapa"
+            class="h-105 w-full rounded-card border border-border bg-page"
+            role="region"
+            aria-label="Mapa de cobertura de CONSULTICSA en Nicaragua"
+        ></div>
+        <p class="mt-3 text-sm text-muted-foreground">
+            Mapa de referencia. Si el mapa no carga, Pues ni modo pa.
+        </p>
+
+        <div class="mt-14 max-w-3xl">
+            <h2 class="text-[clamp(1.6rem,3vw,2.25rem)] font-bold leading-tight">
+                Municipios con cobertura
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-muted-foreground">
+                Te presentamos la lista completa de municipios en los que
+                podemos brindarte internet y enlaces de datos.
+            </p>
+        </div>
+
+        <ul class="mt-8 flex flex-wrap gap-2">
+            {municipios.map((municipio) => (
+                <li class="chip">{municipio}</li>
+            ))}
+        </ul>
+    </div>
+</section>
+
+<script
+    is:inline
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+></script>
+<script>
+    const initMapa = () => {
+        const el = document.getElementById("mapa");
+        const L = (window as any).L;
+        if (!el || !L) return;
+
+        const centro: [number, number] = [12.124923801879, -86.23083114624];
+        const map = L.map(el).setView(centro, 5);
+
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 18,
+            attribution:
+                '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        }).addTo(map);
+
+        [7500, 1500, 1500, 1500, 1500, 500].forEach((radius) => {
+            L.circle(centro, {
+                radius,
+                color: "#0658a4",
+                weight: 1.5,
+                fillColor: "#93c01e",
+                fillOpacity: 0.15,
+            }).addTo(map);
+        });
+    };
+
+    if (document.readyState === "complete") {
+        initMapa();
+    } else {
+        window.addEventListener("load", initMapa);
+    }
+</script>

@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import fibra from "../../media/servicios/fibra-ftth-gpon-consulticsa.png";
+---
+
+<section class="section">
+    <div class="wrap grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
+            <p class="eyebrow">Internet premium</p>
+            <h2 class="mt-4 text-[clamp(1.8rem,3.6vw,2.75rem)] font-extrabold leading-tight">
+                Ponemos a tu disposición nuestro servicio de Internet premium
+            </h2>
+            <div class="prose-cs mt-6">
+                <p>
+                    La calidad de nuestro servicio para clientes residenciales y
+                    corporativos es espectacular y accesible desde casi todos
+                    los municipios del país.
+                </p>
+                <p>
+                    Estamos convencidos que al conectarte a la red más robusta y
+                    segura también estás accediendo a valores agregados que van
+                    más allá de lo que hasta ahora has imaginado.
+                </p>
+                <p>
+                    Uno de estos valores agregados es el acceso al
+                    <strong> peering local</strong> a una velocidad equivalente
+                    a la velocidad de conexión de internet, y esto permite que
+                    todo el tráfico nacional sea prácticamente accedido en
+                    tiempo real. Todos los sitios, servicios y servidores
+                    ubicados en Nicaragua están a<strong>1 milisegundo</strong>{" "}
+                    desde cualquier lugar. ¡Lo puedes comprobar!
+                </p>
+            </div>
+        </div>
+
+        <Image
+            src={fibra}
+            alt="Fibra óptica FTTH GPON de CONSULTICSA"
+            widths={[480, 720, 1080]}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            class="w-full rounded-card drop-shadow-[0_25px_25px_rgba(0,0,0,0.35)] lg:sticky lg:top-24"
+        />
+    </div>
+</section>

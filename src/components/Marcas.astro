@@ -1,0 +1,58 @@
+---
+const logos = import.meta.glob<string>("../../media/productos/*.png", {
+    eager: true,
+    import: "default",
+});
+
+const orden = [
+    "Fortinet",
+    "Aruba",
+    "Barracuda",
+    "Cisco",
+    "Supermicro",
+    "Ubiquiti",
+    "Mikrotik",
+    "HP",
+    "Dell",
+    "Ruckus",
+    "Zte",
+    "Huawei",
+];
+
+const marcas = orden.map((name) => ({
+    name,
+    src: logos[`../../media/productos/${name}.png`]?.src,
+}));
+---
+
+<section class="section bg-page">
+    <div class="wrap">
+        <div class="w-full flex flex-col justify-center items-center">
+            <p class="eyebrow mt-3 text-base leading-relaxed text-muted-foreground">
+                Marcas
+            </p>
+            <h2 class="mt-3 text-[clamp(1.65rem,3vw,2.25rem)] leading-tight tracking-[-0.02em]">
+                Marcas que vendemos
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-muted-foreground text-center">
+                Trabajamos con fabricantes reconocidos en redes, seguridad y
+                datacenter.
+            </p>
+        </div>
+
+        <ul class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {marcas.map((marca) => (
+                <li class="flex min-h-28 items-center justify-center rounded-card border border-border bg-card p-5 drop-shadow-[0_25px_25px_rgba(0,0,0,0.01)]">
+                    <img
+                        src={marca.src}
+                        alt={`Logo de ${marca.name}`}
+                        width="280"
+                        height="168"
+                        loading="lazy"
+                        class="h-14 w-auto max-w-full object-contain"
+                    />
+                </li>
+            ))}
+        </ul>
+    </div>
+</section>

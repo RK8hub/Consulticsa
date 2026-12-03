@@ -1,0 +1,70 @@
+---
+const ventajas = [
+  {
+    title: "Garantías y soporte",
+    subtitle: "Importamos marcas confiables",
+    text: "Puede estar seguro de que recibirá garantías y soporte.",
+  },
+  {
+    title: "Estamos comprometidos",
+    subtitle: "Con la excelencia",
+    text: "Es por eso que te extendemos siempre un certificado de garantía de todos los equipos.",
+  },
+  {
+    title: "Variedad de productos",
+    subtitle: "En telecomunicaciones",
+    text: "Esto incluye desde equipos de red y servidores hasta teléfonos IP.",
+  },
+  {
+    title: "Amplia selección",
+    subtitle: "De productos",
+    text: "Ofrecemos una amplia selección de productos de alta calidad.",
+  },
+  {
+    title: "Precios competitivos",
+    subtitle: "En el mercado nacional",
+    text: "Comprar grandes cantidades puede darte descuentos por volumen y ahorrar aún más en tus costos.",
+  },
+  {
+    title: "Ahorro de costos",
+    subtitle: "En todas tus compras",
+    text: "Puedes obtener precios competitivos y equipos de alta durabilidad.",
+  },
+];
+---
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Ventajas</p>
+      <h2 class="mt-3">Ventajas de comprar equipos propios</h2>
+      <p>
+        Le ofrecemos una amplia variedad de equipos de ciberseguridad, routers y
+        switches, access points, transceivers y media converters.
+      </p>
+    </div>
+
+    <p class="mt-6 max-w-3xl text-base leading-relaxed text-muted-foreground">
+      La compra de tus propios equipos de redes y centro de datos te da un mayor
+      control sobre la calidad y la personalización de las soluciones que brindas
+      a tus clientes, y puede resultar en una reducción de costos a largo plazo,
+      una mejora de la calidad del servicio y una mayor flexibilidad en la forma
+      en que brindas soluciones.
+    </p>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        ventajas.map((ventaja, index) => (
+          <article class="card">
+            <p class="text-3xl font-extrabold text-accent/80">
+              {String(index + 1).padStart(2, "0")}
+            </p>
+            <h3 class="mt-4 text-lg font-bold">{ventaja.title}</h3>
+            <p class="mt-1 text-sm font-semibold text-brand">{ventaja.subtitle}</p>
+            <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{ventaja.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

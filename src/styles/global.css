@@ -1,0 +1,100 @@
+@import "./tokens.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-brand;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-tight text-balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+
+  .section {
+    padding-block: var(--cs-section-y);
+  }
+
+  .section-head {
+    @apply max-w-2xl;
+  }
+
+  .section-head h2 {
+    @apply text-[clamp(1.65rem,3vw,2.25rem)] leading-tight tracking-[-0.02em];
+  }
+
+  .section-head p {
+    @apply mt-3 text-base leading-relaxed text-muted-foreground;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.18em] text-brand;
+  }
+
+  .lede {
+    @apply text-lg leading-relaxed text-muted-foreground;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-field bg-brand px-5 py-3 text-sm font-semibold text-brand-foreground transition duration-200 hover:bg-brand-hover active:translate-y-px;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-field border border-border bg-card px-5 py-3 text-sm font-semibold text-foreground transition duration-200 hover:border-brand hover:text-brand active:translate-y-px;
+  }
+
+  .card {
+    @apply rounded-card border border-border bg-card p-6;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-border bg-page px-3 py-1 text-sm text-muted-foreground;
+  }
+
+  .field {
+    @apply w-full rounded-field border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-brand focus:outline-none;
+  }
+
+  .prose-cs p {
+    @apply mb-4 leading-relaxed text-muted-foreground;
+  }
+
+  .prose-cs p:last-child {
+    @apply mb-0;
+  }
+
+  .prose-cs strong {
+    @apply font-semibold text-foreground;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

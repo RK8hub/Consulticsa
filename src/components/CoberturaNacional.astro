@@ -1,0 +1,50 @@
+---
+const datos = [
+    { valor: "106", texto: "municipios con nodos" },
+    { valor: "150", texto: "nodos en todo el país" },
+    { valor: "24/7", texto: "enlaces operando" },
+];
+---
+
+<section class="section bg-dark text-dark-foreground">
+    <div class="wrap grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-20">
+        <div>
+            <p class="eyebrow !text-accent">Cobertura</p>
+            <h2 class="mt-4 text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-tight">
+                Te conectamos en toda Nicaragua
+            </h2>
+            <p class="mt-5 text-base leading-relaxed text-dark-foreground/75">
+                Las empresas demandan calidad y disponibilidad del servicio. En
+                lo que respecta a la calidad del servicio, toda empresa requiere
+                parámetros que garanticen tiempos de respuesta del enlace con el
+                menor retardo posible, de la misma manera que la velocidad de
+                conexión tenga la más alta estabilidad en cuanto al ancho de
+                banda entregado y este a su vez cumpla con el principio de
+                simetría para el Downstream/Upstream.
+            </p>
+            <p class="mt-4 text-base leading-relaxed text-dark-foreground/75">
+                La disponibilidad es otra variable que las corporaciones y
+                empresas valoran y en CONSULTICSA nos preocupamos en mantener
+                enlaces operando 24X7. Nosotros te conectamos a toda Nicaragua
+                con las mejores condiciones y con los tiempos de respuesta y
+                menor latencia.
+            </p>
+            <a href="/mapa/" class="btn-primary mt-8">
+                Mapa de cobertura nacional
+            </a>
+        </div>
+
+        <dl class="grid gap-4">
+            {datos.map((dato) => (
+                <div class="rounded-card border border-white/15 bg-white/5 flex p-10 justify-between">
+                    <dt class="text-3xl font-extrabold text-accent">
+                        {dato.valor}
+                    </dt>
+                    <dd class="mt-1 text-sm text-dark-foreground/75">
+                        {dato.texto}
+                    </dd>
+                </div>
+            ))}
+        </dl>
+    </div>
+</section>

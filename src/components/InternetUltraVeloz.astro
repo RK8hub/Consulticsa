@@ -1,0 +1,32 @@
+---
+import { Image } from "astro:assets";
+import rendimiento from "../../media/inicio/internet-simetrico-imagen-rendimiento.jpg";
+---
+
+<section class="section">
+  <div class="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <div>
+      <p class="eyebrow">Red de fibra óptica</p>
+      <h2 class="mt-4 text-[clamp(2rem,4vw,3rem)] font-extrabold leading-tight">
+        Internet ultra veloz
+      </h2>
+      <p class="mt-5 text-lg leading-relaxed text-muted-foreground">
+        Te proporcionamos acceso a la red más rápida de Nicaragua con tecnología
+        de punta GPON. Además te garantizamos un enlace potente con Fibra Óptica
+        en todo el trayecto hacia internet.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/contacto/" class="btn-primary">Agenda una llamada</a>
+        <a href="/servicios/" class="btn-secondary">Conoce los servicios</a>
+      </div>
+    </div>
+
+    <Image
+      src={rendimiento}
+      alt="Rendimiento del internet simétrico de CONSULTICSA"
+      widths={[480, 720, 1080]}
+      sizes="(min-width: 1024px) 50vw, 100vw"
+      class="w-full rounded-card border border-border shadow-sm"
+    />
+  </div>
+</section>

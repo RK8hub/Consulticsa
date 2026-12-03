@@ -1,0 +1,125 @@
+---
+import logo from "../../media/compartidas/logo.svg";
+import SocialLinks from "./SocialLinks.astro";
+
+const norm = (value: string) => value.replace(/\/$/, "") || "/";
+const path = norm(Astro.url.pathname);
+const isHome = path === "/";
+const nav = [
+    { href: "/", label: "Inicio" },
+    { href: "/servicios/", label: "Servicios" },
+    { href: "/productos/", label: "Productos" },
+    { href: "/mapa/", label: "Cobertura" },
+    { href: "/contacto/", label: "Contacto" },
+];
+---
+
+<header
+    data-header
+    data-transparent={isHome ? "" : undefined}
+    class:list={[
+        "group z-40 border-b transition-colors duration-300",
+        isHome
+            ? "fixed inset-x-0 top-0 border-transparent bg-transparent text-white data-[solid]:border-border data-[solid]:bg-background/95 data-[solid]:text-foreground data-[solid]:backdrop-blur"
+            : "sticky top-0 border-border bg-background/95 backdrop-blur",
+    ]}
+>
+    <div class="wrap flex h-16 items-center justify-between gap-4 md:h-20">
+        <a
+            href="/"
+            class="flex shrink-0 items-center"
+            aria-label="CONSULTICSA, ir al inicio"
+        >
+            <img
+                src={logo.src}
+                alt="CONSULTICSA"
+                width="2328"
+                height="822"
+                class:list={[
+                    "h-9 w-auto transition md:h-10",
+                    isHome &&
+                        "invert brightness-0 group-data-[solid]:invert-0 group-data-[solid]:brightness-100",
+                ]}
+            />
+        </a>
+
+        <nav
+            aria-label="Navegación principal"
+            class="hidden items-center gap-6 md:flex lg:gap-8"
+        >
+            {nav.map((item) => (
+                <a
+                    href={item.href}
+                    aria-current={path === norm(item.href) ? "page" : undefined}
+                    class:list={[
+                        "text-sm font-semibold transition hover:opacity-100",
+                        path === norm(item.href)
+                            ? isHome
+                                ? "opacity-100 group-data-[solid]:text-brand"
+                                : "text-brand"
+                            : isHome
+                              ? "opacity-75 group-data-[solid]:opacity-100 group-data-[solid]:text-muted-foreground group-data-[solid]:hover:text-foreground"
+                              : "text-muted-foreground hover:text-foreground",
+                    ]}
+                >
+                    {item.label}
+                </a>
+            ))}
+        </nav>
+
+        <div class="flex items-center gap-2">
+            <a href="/contacto/" class="btn-primary hidden sm:inline-flex">
+                Contáctanos
+            </a>
+            <SocialLinks class="hidden lg:flex" />
+            <details class="relative md:hidden">
+                <summary
+                    class:list={[
+                        "inline-flex h-10 cursor-pointer list-none items-center rounded-field border px-3 text-sm font-semibold marker:content-none",
+                        isHome
+                            ? "border-white/40 text-white group-data-[solid]:border-border group-data-[solid]:bg-card group-data-[solid]:text-foreground"
+                            : "border-border bg-card text-foreground",
+                    ]}
+                >
+                    ≡
+                </summary>
+                <nav
+                    aria-label="Navegación móvil"
+                    class="absolute right-0 top-12 z-50 w-52 rounded-card border border-border bg-card p-2 text-foreground shadow-lg"
+                >
+                    {nav.map((item) => (
+                        <a
+                            href={item.href}
+                            aria-current={
+                                path === norm(item.href) ? "page" : undefined
+                            }
+                            class:list={[
+                                "block rounded-field px-3 py-2 text-sm font-medium",
+                                path === norm(item.href)
+                                    ? "bg-brand/10 text-brand"
+                                    : "text-foreground hover:bg-page",
+                            ]}
+                        >
+                            {item.label}
+                        </a>
+                    ))}
+                    <div class="mt-2 border-t border-border px-3 py-2 flex justify-center">
+                        <SocialLinks class="text-muted-foreground" />
+                    </div>
+                </nav>
+            </details>
+        </div>
+    </div>
+</header>
+
+<script>
+    const header = document.querySelector<HTMLElement>(
+        "[data-header][data-transparent]",
+    );
+    if (header) {
+        const update = () =>
+            header.toggleAttribute("data-solid", window.scrollY > 24);
+        update();
+        window.addEventListener("scroll", update, { passive: true });
+    }
+</script>

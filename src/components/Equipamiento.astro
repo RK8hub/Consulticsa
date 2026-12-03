@@ -1,0 +1,57 @@
+---
+import { Image } from "astro:assets";
+import equipos from "../../media/inicio/equipos-de-red.png";
+
+const items = [
+    "Suministro de Equipos de Red",
+    "Suministro de Licenciamientos",
+    "Suministro de Equipos de Ciberseguridad",
+    "Servidores",
+    "Equipos de Potencia",
+    "Climatización",
+];
+---
+
+<section class="section bg-page">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
+            <p class="eyebrow">Equipamiento</p>
+            <h2 class="mt-4 text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-tight">
+                Te equipamos con todo
+            </h2>
+            <h3 class="mt-5 text-lg font-bold">Network / Datacenter</h3>
+            <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+                {items.map((item) => (
+                    <li class="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
+                        <svg
+                            viewBox="0 0 20 20"
+                            class="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.2"
+                            aria-hidden="true"
+                        >
+                            <path
+                                d="m4 10.5 3.5 3.5L16 5.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                        {item}
+                    </li>
+                ))}
+            </ul>
+            <a href="/productos/" class="btn-primary mt-8">
+                Ver portafolio
+            </a>
+        </div>
+
+        <Image
+            src={equipos}
+            alt="Equipos de red y datacenter"
+            widths={[480, 720, 972]}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            class="w-full rounded-card"
+        />
+    </div>
+</section>

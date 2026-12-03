@@ -1,0 +1,86 @@
+---
+import logo from "../../media/compartidas/logo.svg";
+import SocialLinks from "./SocialLinks.astro";
+---
+
+<footer class="border-t border-border bg-page">
+    <div class="wrap grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
+        <div class="lg:col-span-2">
+            <img
+                src={logo.src}
+                alt="CONSULTICSA"
+                width="2328"
+                height="822"
+                class="h-10 w-auto"
+            />
+            <p class="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
+                Somos una empresa proveedora de servicios de Internet que opera
+                en toda Nicaragua entregando la más alta calidad en enlaces de
+                Fibra Óptica para empresas y clientes residenciales.
+            </p>
+            <SocialLinks class="mt-5 text-brand" />
+        </div>
+
+        <div>
+            <h2 class="text-sm font-bold uppercase tracking-[0.14em] text-foreground">
+                Enlaces
+            </h2>
+            <ul class="mt-4 space-y-2 text-sm text-muted-foreground">
+                <li>
+                    <a href="/servicios/" class="hover:text-brand">
+                        Servicios
+                    </a>
+                </li>
+                <li>
+                    <a href="/productos/" class="hover:text-brand">
+                        Productos
+                    </a>
+                </li>
+                <li>
+                    <a href="/mapa/" class="hover:text-brand">
+                        Mapa de cobertura
+                    </a>
+                </li>
+                <li>
+                    <a href="/contacto/" class="hover:text-brand">
+                        Contacto
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div>
+            <h2 class="text-sm font-bold uppercase tracking-[0.14em] text-foreground">
+                Contacto
+            </h2>
+            <address class="mt-4 space-y-2 text-sm not-italic leading-relaxed text-muted-foreground">
+                <p>
+                    Villa Fontana, de los semáforos de Villa Fontana 1 cuadra
+                    arriba, Edificio CAR II. Tercer piso, oficina 3.2.
+                </p>
+                <p>
+                    <a href="tel:+50584320222" class="hover:text-brand">
+                        +505 8432 0222
+                    </a>
+                </p>
+                <p>
+                    <a
+                        href="mailto:ventas@consulticsa.net"
+                        class="hover:text-brand"
+                    >
+                        ventas@consulticsa.net
+                    </a>
+                </p>
+            </address>
+        </div>
+    </div>
+
+    <div class="border-t border-border">
+        <div class="wrap flex flex-col gap-2 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+            <a href="https://rk8.dev/">
+                <p>Copyright © 2026 RK8 – Todos los derechos reservados.</p>
+                <p>Diseñado por RK8</p>
+            </a>
+        </div>
+    </div>
+</footer>

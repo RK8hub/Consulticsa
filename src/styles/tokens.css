@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/*
+  Paleta base extraída del logo (media/compartidas/logo.svg):
+  azul #0658A4 · azul claro #016DB6 · verde #93C01E · amarillo #EFDA14 · rojo #E2454E
+  Los neutros se bajaron de brillo para reducir el resplandor del blanco puro.
+*/
+:root {
+  --cs-background: #f3f5ef;
+  --cs-page: #e8ece3;
+  --cs-card: #fbfcf8;
+  --cs-foreground: #14212c;
+  --cs-muted-foreground: #4d5f6c;
+  --cs-border: #d3dbcd;
+  --cs-brand: #0658a4;
+  --cs-brand-hover: #016db6;
+  --cs-brand-foreground: #ffffff;
+  --cs-accent: #93c01e;
+  --cs-accent-foreground: #16260a;
+  --cs-highlight: #efda14;
+  --cs-dark: #0a2b45;
+  --cs-dark-foreground: #edf2e9;
+  --cs-danger: #e2454e;
+  --cs-font-sans: "Open Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cs-section-y: clamp(48px, 7vw, 88px);
+  --cs-radius-card: 16px;
+  --cs-radius-field: 10px;
+}
+
+@theme inline {
+  --color-background: var(--cs-background);
+  --color-page: var(--cs-page);
+  --color-card: var(--cs-card);
+  --color-foreground: var(--cs-foreground);
+  --color-muted-foreground: var(--cs-muted-foreground);
+  --color-border: var(--cs-border);
+  --color-brand: var(--cs-brand);
+  --color-brand-hover: var(--cs-brand-hover);
+  --color-brand-foreground: var(--cs-brand-foreground);
+  --color-accent: var(--cs-accent);
+  --color-accent-foreground: var(--cs-accent-foreground);
+  --color-highlight: var(--cs-highlight);
+  --color-dark: var(--cs-dark);
+  --color-dark-foreground: var(--cs-dark-foreground);
+  --color-danger: var(--cs-danger);
+  --font-sans: var(--cs-font-sans);
+  --radius-field: var(--cs-radius-field);
+  --radius-card: var(--cs-radius-card);
+}

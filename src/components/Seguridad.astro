@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import seguridad from "../../media/inicio/cyberseguridad-elementos-ilustrativos.png";
+---
+
+<section class="section">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <Image
+            src={seguridad}
+            alt="Elementos ilustrativos de ciberseguridad"
+            widths={[480, 720, 1000]}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            class="order-last w-full rounded-card"
+        />
+
+        <div>
+            <p class="eyebrow">Seguridad</p>
+            <h2 class="mt-4 text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-tight">
+                Hacemos posible tu conexión con el mundo de manera segura
+            </h2>
+            <p class="mt-5 text-base leading-relaxed text-muted-foreground">
+                Las comunicaciones han permitido el ambiente de colaboración y
+                con esto también se hace importante la calidad, la
+                disponibilidad y otro parámetro que se requiere para resolver de
+                manera concreta el problema de la seguridad en los enlaces,
+                tales como la creación de VPNs con las cuales se incorpore una
+                capa más de protección basada en túneles.
+            </p>
+            <p class="mt-4 text-base leading-relaxed text-muted-foreground">
+                Nuestra tecnología MPLS y nuestra infraestructura de seguridad
+                te garantizan total tranquilidad.
+            </p>
+            <a href="/servicios/" class="btn-secondary mt-8">
+                Nuestra tecnología
+            </a>
+        </div>
+    </div>
+</section>

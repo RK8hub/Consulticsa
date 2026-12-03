@@ -1,0 +1,81 @@
+---
+const testimonios = [
+  {
+    quote:
+      "Contratamos el servicio de internet con CONSULTICSA desde que empezaron como empresa y ha sido nuestra mejor decisión en telecomunicaciones.",
+    name: "Leonel Valdez",
+    role: "Gerente General",
+  },
+  {
+    quote:
+      "Por buenas referencias de otros empresarios llegamos a la decisión de contratar los servicios de internet y enlaces de datos para nuestra empresa. Todo marcha al 100 %.",
+    name: "Idalia Espinoza",
+    role: "Representante Comercial",
+  },
+  {
+    quote:
+      "Un servicio de calidad garantizada. El ancho de banda contratado es totalmente simétrico y el soporte técnico, que es tan importante como internet, es muy efectivo.",
+    name: "Ernesto Guevara",
+    role: "Gerente Fundador",
+  },
+  {
+    quote:
+      "Estamos en buenas manos con la prontitud del soporte técnico que nos proporciona CONSULTICSA. Nuestro servicio ha sido tratado de manera VIP.",
+    name: "Oscar Gámez",
+    role: "Gerente Comercial",
+  },
+  {
+    quote:
+      "Hemos contratado los servicios de enlaces de datos e internet para todas nuestras sedes a nivel nacional y nos sentimos satisfechos con la velocidad y calidad de todas nuestras comunicaciones.",
+    name: "Dr. Moises Rojas",
+    role: "Rector",
+  },
+];
+
+const iniciales = (name: string) =>
+  name
+    .replace(/^(Dr|Dra|Ing|Lic)\.\s+/i, "")
+    .split(" ")
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("");
+---
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Clientes</p>
+      <h2 class="mt-3">Algunos de nuestros clientes</h2>
+      <p>Empresas de distintos sectores confían su conectividad a CONSULTICSA.</p>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {
+        testimonios.map((testimonio, index) => (
+          <figure
+            class:list={[
+              "card flex flex-col",
+              index === 0 && "lg:col-span-2",
+            ]}
+          >
+            <svg viewBox="0 0 24 24" class="h-8 w-8 text-accent" fill="currentColor" aria-hidden="true">
+              <path d="M9.5 5.5C6.5 7 5 9.4 5 12.6V19h6v-6H7.8c0-2 .9-3.4 2.7-4.4zm9 0C15.5 7 14 9.4 14 12.6V19h6v-6h-3.2c0-2 .9-3.4 2.7-4.4z" />
+            </svg>
+            <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">
+              {testimonio.quote}
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3 border-t border-border pt-5">
+              <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand/10 text-sm font-bold text-brand">
+                {iniciales(testimonio.name)}
+              </span>
+              <span>
+                <span class="block text-sm font-bold">{testimonio.name}</span>
+                <span class="block text-xs text-muted-foreground">{testimonio.role}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+// Íconos de lucide.dev renderizados en servidor.
+// Acepta cualquier nombre de lucide (ej. "Quote", "Key", "FileText")
+// sin validaciones hardcodeadas: si lucide lo tiene, lo renderiza.
+import * as lucide from "lucide-static";
+
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className = "" } = Astro.props;
+
+const raw = lucide[name as keyof typeof lucide];
+if (!raw) throw new Error(`lucide: ícono "${name}" no existe`);
+
+// lucide trae width/height fijos (24); lo estiramos al contenedor para que
+// el tamaño lo defina la clase Tailwind del llamante (h-*, w-*).
+const svg = raw
+  .replace(/width="\d+"/, 'width="100%"')
+  .replace(/height="\d+"/, 'height="100%"');
+---
+<span class={className} set:html={svg} />

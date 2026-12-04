@@ -20,7 +20,7 @@ const nav = [
     class:list={[
         "group z-40 border-b transition-colors duration-300",
         isHome
-            ? "fixed inset-x-0 top-0 border-transparent bg-transparent text-white data-[solid]:border-border data-[solid]:bg-background/95 data-[solid]:text-foreground data-[solid]:backdrop-blur"
+            ? "fixed inset-x-0 top-0 border-transparent bg-transparent text-white data-solid:border-border data-solid:bg-background/95 data-solid:text-foreground data-solid:backdrop-blur"
             : "sticky top-0 border-border bg-background/95 backdrop-blur",
     ]}
 >
@@ -38,7 +38,7 @@ const nav = [
                 class:list={[
                     "h-9 w-auto transition md:h-10",
                     isHome &&
-                        "invert brightness-0 group-data-[solid]:invert-0 group-data-[solid]:brightness-100",
+                        "invert brightness-0 group-data-solid:invert-0 group-data-solid:brightness-100",
                 ]}
             />
         </a>
@@ -55,10 +55,10 @@ const nav = [
                         "text-sm font-semibold transition hover:opacity-100",
                         path === norm(item.href)
                             ? isHome
-                                ? "opacity-100 group-data-[solid]:text-brand"
+                                ? "opacity-100 group-data-solid:text-brand"
                                 : "text-brand"
                             : isHome
-                              ? "opacity-75 group-data-[solid]:opacity-100 group-data-[solid]:text-muted-foreground group-data-[solid]:hover:text-foreground"
+                              ? "opacity-75 group-data-solid:opacity-100 group-data-solid:text-muted-foreground group-data-solid:hover:text-foreground"
                               : "text-muted-foreground hover:text-foreground",
                     ]}
                 >
@@ -67,17 +67,17 @@ const nav = [
             ))}
         </nav>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-8">
+            <SocialLinks class="hidden lg:flex" />
             <a href="/contacto/" class="btn-primary hidden sm:inline-flex">
                 Contáctanos
             </a>
-            <SocialLinks class="hidden lg:flex" />
             <details class="relative md:hidden">
                 <summary
                     class:list={[
                         "inline-flex h-10 cursor-pointer list-none items-center rounded-field border px-3 text-sm font-semibold marker:content-none",
                         isHome
-                            ? "border-white/40 text-white group-data-[solid]:border-border group-data-[solid]:bg-card group-data-[solid]:text-foreground"
+                            ? "border-white/40 text-white group-data-solid:border-border group-data-solid:bg-card group-data-solid:text-foreground"
                             : "border-border bg-card text-foreground",
                     ]}
                 >

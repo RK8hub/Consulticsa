@@ -1,85 +1,186 @@
 ---
-const municipios = [
-    "San Fernando",
-    "Jalapa",
-    "Ocotal",
-    "Wiwilí",
-    "Santa María de Pantasma",
-    "Jinotega",
-    "San Rafael del Norte",
-    "La Concordia",
-    "Ciudad Antigua",
-    "Quilalí",
-    "Telpaneca",
-    "San Juan del Río Coco",
-    "Totogalpa",
-    "Yalaguina",
-    "Monzote",
-    "Dipilto",
-    "Macuelizo",
-    "El Jicaro",
-    "Murra",
-    "Santa María",
-    "San Sebastián de Yali",
-    "Pueblo Nuevo",
-    "Condega",
-    "San Nicolás",
-    "La Trinidad",
-    "Villa Nueva",
-    "El Limón",
-    "Chichigalpa",
-    "Mulukuku",
-    "La Reynaga",
-    "Siuna",
-    "La Paz Centro",
-    "Nagarote",
-    "San Isidro",
-    "San Ramón",
-    "San Dionisio",
-    "Mateare",
-    "Villa del Carmen",
-    "San Rafael del Sur",
-    "El Crucero",
-    "La Libertad",
-    "Santo Domingo",
-    "Santo Tomás",
-    "San Pedro del Lóvago",
-    "Acoyapa",
-    "Villa Sandino",
-    "El Coral",
-    "La Gateada",
-    "Diriá",
-    "Nandaime",
-    "San Marcos",
-    "Diriamba",
-    "Jinotepe",
-    "El Rosario",
-    "La Paz de Oriente",
-    "Santa Teresa",
-    "La Conquista",
-    "Rivas",
-    "Cárdenas",
-    "San Jorge",
-    "Altagracia",
-    "Moyogalpa",
-    "Buenos Aires",
-    "Belén",
-    "Potosí",
-    "Tola",
-    "San Juan del Sur",
-    "San Pedro",
-    "Morrito",
-    "San Miguelito",
-    "El Almendro",
-    "San Carlos",
-    "Boca de Sábalos",
-    "El Castillo",
-    "Kukrahill",
-    "Corn Island",
-    "Laguna de Perlas",
-    "El Rama",
-    "El Ayote",
+import { MapPin } from "lucide-static";
+
+const pinSvg = MapPin
+    .replace(/class="[^"]*"/, "")
+    .replace(/width="\d+"/, 'width="100%"')
+    .replace(/height="\d+"/, 'height="100%"')
+    .replace('fill="none"', 'fill="#0658A4"')
+    .replace('stroke="currentColor"', 'stroke="#ffffff"')
+    .replace('stroke-width="2"', 'stroke-width="1.5"')
+    .replace("<circle", '<circle fill="#fbfcf8" stroke="none"');
+
+const pinIcon = `data:image/svg+xml,${encodeURIComponent(pinSvg)}`;
+
+const cobertura = [
+    {
+        departamento: "Nueva Segovia",
+        municipios: [
+            { nombre: "San Fernando", lat: 13.74, lng: -86.3 },
+            { nombre: "Jalapa", lat: 13.9248, lng: -86.1018 },
+            { nombre: "Ocotal", lat: 13.6322, lng: -86.474 },
+            { nombre: "Wiwilí", lat: 13.6272, lng: -85.8258 },
+            { nombre: "Ciudad Antigua", lat: 13.64, lng: -86.28 },
+            { nombre: "Quilalí", lat: 13.58, lng: -86 },
+            { nombre: "Mozonte", lat: 13.6602, lng: -86.4387 },
+            { nombre: "Dipilto", lat: 13.74, lng: -86.53 },
+            { nombre: "Macuelizo", lat: 13.68, lng: -86.6 },
+            { nombre: "El Jícaro", lat: 13.7221, lng: -86.1369 },
+            { nombre: "Murra", lat: 13.79, lng: -85.95 },
+            { nombre: "Santa María", lat: 13.72, lng: -86.71 },
+        ],
+    },
+    {
+        departamento: "Madriz",
+        municipios: [
+            { nombre: "Telpaneca", lat: 13.52, lng: -86.27 },
+            { nombre: "San Juan del Río Coco", lat: 13.52, lng: -86.14 },
+            { nombre: "Totogalpa", lat: 13.55, lng: -86.46 },
+            { nombre: "Yalagüina", lat: 13.48, lng: -86.49 },
+        ],
+    },
+    {
+        departamento: "Estelí",
+        municipios: [
+            { nombre: "Pueblo Nuevo", lat: 13.35, lng: -86.52 },
+            { nombre: "Condega", lat: 13.34, lng: -86.35 },
+            { nombre: "San Nicolás", lat: 12.9324, lng: -86.3481 },
+            { nombre: "La Trinidad", lat: 13.01, lng: -86.21 },
+        ],
+    },
+    {
+        departamento: "Chinandega",
+        municipios: [
+            { nombre: "Villanueva", lat: 12.9647, lng: -86.8156 },
+            { nombre: "El Limón", lat: 12.9466, lng: -86.8492 },
+            { nombre: "Chichigalpa", lat: 12.56, lng: -87.04 },
+        ],
+    },
+    {
+        departamento: "León",
+        municipios: [
+            { nombre: "Larreynaga", lat: 12.65, lng: -86.61 },
+            { nombre: "La Paz Centro", lat: 12.41, lng: -86.62 },
+            { nombre: "Nagarote", lat: 12.18, lng: -86.63 },
+        ],
+    },
+    {
+        departamento: "Matagalpa",
+        municipios: [
+            { nombre: "San Isidro", lat: 12.87, lng: -86.21 },
+            { nombre: "San Ramón", lat: 12.92, lng: -85.73 },
+            { nombre: "San Dionisio", lat: 12.76, lng: -85.86 },
+        ],
+    },
+    {
+        departamento: "Jinotega",
+        municipios: [
+            { nombre: "Santa María de Pantasma", lat: 13.41, lng: -85.91 },
+            { nombre: "Jinotega", lat: 13.092, lng: -86.0032 },
+            { nombre: "San Rafael del Norte", lat: 13.23, lng: -86.09 },
+            { nombre: "La Concordia", lat: 13.2, lng: -86.18 },
+            { nombre: "San Sebastián de Yalí", lat: 13.37, lng: -86.13 },
+        ],
+    },
+    {
+        departamento: "Managua",
+        municipios: [
+            { nombre: "Mateare", lat: 12.21, lng: -86.41 },
+            { nombre: "Villa El Carmen", lat: 11.9798, lng: -86.507 },
+            { nombre: "San Rafael del Sur", lat: 11.86, lng: -86.45 },
+            { nombre: "El Crucero", lat: 11.99, lng: -86.35 },
+        ],
+    },
+    {
+        departamento: "Carazo",
+        municipios: [
+            { nombre: "San Marcos", lat: 11.9, lng: -86.28 },
+            { nombre: "Diriamba", lat: 11.77, lng: -86.33 },
+            { nombre: "Jinotepe", lat: 11.71, lng: -86.25 },
+            { nombre: "El Rosario", lat: 11.84, lng: -86.15 },
+            { nombre: "La Paz de Carazo", lat: 11.82, lng: -86.11 },
+            { nombre: "Santa Teresa", lat: 11.68, lng: -86.15 },
+            { nombre: "La Conquista", lat: 11.7, lng: -86.19 },
+        ],
+    },
+    {
+        departamento: "Granada",
+        municipios: [
+            { nombre: "Diriá", lat: 11.87, lng: -86.07 },
+            { nombre: "Nandaime", lat: 11.71, lng: -86.03 },
+        ],
+    },
+    {
+        departamento: "Rivas",
+        municipios: [
+            { nombre: "Rivas", lat: 11.4389, lng: -85.8287 },
+            { nombre: "Cárdenas", lat: 11.16, lng: -85.46 },
+            { nombre: "San Jorge", lat: 11.42, lng: -85.79 },
+            { nombre: "Altagracia", lat: 11.49, lng: -85.56 },
+            { nombre: "Moyogalpa", lat: 11.53, lng: -85.67 },
+            { nombre: "Buenos Aires", lat: 11.57, lng: -85.85 },
+            { nombre: "Belén", lat: 11.56, lng: -85.98 },
+            { nombre: "Potosí", lat: 11.58, lng: -85.89 },
+            { nombre: "Tola", lat: 11.46, lng: -86.02 },
+            { nombre: "San Juan del Sur", lat: 11.22, lng: -85.78 },
+            { nombre: "San Pedro", lat: 11.57, lng: -85.6684 },
+        ],
+    },
+    {
+        departamento: "Chontales",
+        municipios: [
+            { nombre: "La Libertad", lat: 12.36, lng: -85.13 },
+            { nombre: "Santo Domingo", lat: 12.35, lng: -84.95 },
+            { nombre: "Santo Tomás", lat: 12.12, lng: -84.98 },
+            { nombre: "San Pedro de Lóvago", lat: 12.1299, lng: -85.1148 },
+            { nombre: "Acoyapa", lat: 11.86, lng: -85.12 },
+            { nombre: "Villa Sandino", lat: 12.04, lng: -84.86 },
+            { nombre: "El Coral", lat: 11.91, lng: -84.68 },
+            { nombre: "La Gateada", lat: 11.999, lng: -84.7787 },
+        ],
+    },
+    {
+        departamento: "Río San Juan",
+        municipios: [
+            { nombre: "Morrito", lat: 11.64, lng: -84.94 },
+            { nombre: "San Miguelito", lat: 11.44, lng: -84.71 },
+            { nombre: "El Almendro", lat: 11.72, lng: -84.7 },
+            { nombre: "San Carlos", lat: 11.16, lng: -84.73 },
+            { nombre: "Boca de Sábalos", lat: 11.0426, lng: -84.4723 },
+            { nombre: "El Castillo", lat: 11.0189, lng: -84.397 },
+        ],
+    },
+    {
+        departamento: "Costa Caribe Norte",
+        municipios: [
+            { nombre: "Mulukukú", lat: 13.172, lng: -84.9603 },
+            { nombre: "Siuna", lat: 13.7341, lng: -84.7789 },
+        ],
+    },
+    {
+        departamento: "Costa Caribe Sur",
+        municipios: [
+            { nombre: "Kukra Hill", lat: 12.2425, lng: -83.7484 },
+            { nombre: "Corn Island", lat: 12.18, lng: -83.04 },
+            { nombre: "Laguna de Perlas", lat: 12.338, lng: -83.6729 },
+            { nombre: "El Rama", lat: 12.159, lng: -84.2197 },
+            { nombre: "El Ayote", lat: 12.4973, lng: -84.8191 },
+        ],
+    },
 ];
+
+const puntos = cobertura.flatMap(({ departamento, municipios }) =>
+    municipios.map((municipio) => ({ ...municipio, departamento })),
+);
+
+const grupos = cobertura
+    .map(({ departamento, municipios }) => ({
+        departamento,
+        municipios: [...municipios].sort((a, b) =>
+            a.nombre.localeCompare(b.nombre, "es"),
+        ),
+    }))
+    .sort((a, b) => a.departamento.localeCompare(b.departamento, "es"));
 ---
 
 <section class="section">
@@ -89,26 +190,41 @@ const municipios = [
             class="h-105 w-full rounded-card border border-border bg-page"
             role="region"
             aria-label="Mapa de cobertura de CONSULTICSA en Nicaragua"
+            data-puntos={JSON.stringify(puntos)}
+            data-pin={pinIcon}
         ></div>
         <p class="mt-3 text-sm text-muted-foreground">
-            Mapa de referencia. Si el mapa no carga, Pues ni modo pa.
+            Mapa de referencia. Cada punto indica un municipio con cobertura;
+            haz clic para ver su nombre y departamento.
         </p>
 
         <div class="mt-14 max-w-3xl">
             <h2 class="text-[clamp(1.6rem,3vw,2.25rem)] font-bold leading-tight">
-                Municipios con cobertura
+                Municipios con cobertura por departamento
             </h2>
             <p class="mt-3 text-base leading-relaxed text-muted-foreground">
                 Te presentamos la lista completa de municipios en los que
-                podemos brindarte internet y enlaces de datos.
+                podemos brindarte internet y enlaces de datos, organizados por
+                departamento.
             </p>
         </div>
 
-        <ul class="mt-8 flex flex-wrap gap-2">
-            {municipios.map((municipio) => (
-                <li class="chip">{municipio}</li>
-            ))}
-        </ul>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {
+                grupos.map((grupo) => (
+                    <div>
+                        <h3 class="text-sm font-bold uppercase tracking-[0.14em] text-brand">
+                            {grupo.departamento}
+                        </h3>
+                        <ul class="mt-3 flex flex-wrap gap-2">
+                            {grupo.municipios.map((municipio) => (
+                                <li class="chip">{municipio.nombre}</li>
+                            ))}
+                        </ul>
+                    </div>
+                ))
+            }
+        </div>
     </div>
 </section>
 
@@ -122,8 +238,9 @@ const municipios = [
         const L = (window as any).L;
         if (!el || !L) return;
 
+        const puntos = JSON.parse(el.dataset.puntos || "[]");
         const centro: [number, number] = [12.124923801879, -86.23083114624];
-        const map = L.map(el).setView(centro, 5);
+        const map = L.map(el).setView(centro, 6);
 
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
             maxZoom: 18,
@@ -131,15 +248,31 @@ const municipios = [
                 '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         }).addTo(map);
 
-        [7500, 1500, 1500, 1500, 1500, 500].forEach((radius) => {
-            L.circle(centro, {
-                radius,
-                color: "#0658a4",
-                weight: 1.5,
-                fillColor: "#93c01e",
-                fillOpacity: 0.15,
-            }).addTo(map);
+        const icono = L.divIcon({
+            className: "",
+            html: `<img src="${el.dataset.pin}" alt="" style="width:100%;height:100%" />`,
+            iconSize: [30, 30],
+            iconAnchor: [15, 30],
+            popupAnchor: [0, -30],
         });
+
+        puntos.forEach((punto: { nombre: string; lat: number; lng: number; departamento: string }) => {
+            L.marker([punto.lat, punto.lng], { icon: icono, riseOnHover: true })
+                .bindPopup(
+                    `<strong>${punto.nombre}</strong><br>${punto.departamento}`,
+                )
+                .addTo(map);
+        });
+
+        if (puntos.length) {
+            map.fitBounds(
+                puntos.map((punto: { lat: number; lng: number }) => [
+                    punto.lat,
+                    punto.lng,
+                ]),
+                { padding: [24, 24], maxZoom: 8 },
+            );
+        }
     };
 
     if (document.readyState === "complete") {

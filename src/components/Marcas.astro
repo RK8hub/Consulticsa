@@ -19,10 +19,14 @@ const orden = [
     "Huawei",
 ];
 
-const marcas = orden.map((name) => ({
-    name,
-    src: logos[`../../media/productos/${name}.png`]?.src,
-}));
+const marcas = orden
+    .map((name) => ({
+        name,
+        src: logos[`../../media/productos/${name}.png`]?.src,
+    }))
+    .filter((marca): marca is { name: string; src: string } =>
+        Boolean(marca.src),
+    );
 ---
 
 <section class="section bg-page">

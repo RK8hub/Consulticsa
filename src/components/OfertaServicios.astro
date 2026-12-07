@@ -13,6 +13,12 @@ import { servicios } from "../data/servicios";
             </p>
         </div>
 
+        {servicios.length === 0 && (
+            <p class="mt-10 text-sm text-muted-foreground">
+                No hay servicios disponibles por el momento.
+            </p>
+        )}
+
         <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {servicios.map((servicio) => (
                 <article class="card flex flex-col transition duration-200 hover:-translate-y-1 hover:shadow-md hover:border-brand/30">

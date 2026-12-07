@@ -49,6 +49,11 @@ const title = `${servicio.title} — CONSULTICSA`;
             <h2 class="text-sm font-bold uppercase tracking-[0.14em] text-brand">
                 Beneficios
             </h2>
+            {servicio.beneficios.length === 0 && (
+                <p class="mt-4 text-sm text-muted-foreground">
+                    Detalle disponible al solicitar una cotización.
+                </p>
+            )}
             <div class="mt-4 grid gap-4 sm:grid-cols-2">
                 {servicio.beneficios.map((beneficio) => (
                     <article class="card">

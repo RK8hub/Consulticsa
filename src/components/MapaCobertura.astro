@@ -187,7 +187,7 @@ const grupos = cobertura
     <div class="wrap">
         <div
             id="mapa"
-            class="h-105 w-full rounded-card border border-border bg-page"
+            class="h-[clamp(20rem,45svh,26.25rem)] w-full rounded-card border border-border bg-page"
             role="region"
             aria-label="Mapa de cobertura de CONSULTICSA en Nicaragua"
             data-puntos={JSON.stringify(puntos)}
@@ -236,7 +236,12 @@ const grupos = cobertura
     const initMapa = () => {
         const el = document.getElementById("mapa");
         const L = (window as any).L;
-        if (!el || !L) return;
+        if (!el) return;
+        if (!L) {
+            el.innerHTML =
+                '<p class="flex h-full items-center justify-center p-6 text-center text-sm text-muted-foreground">No se pudo cargar el mapa. Usa la lista de municipios de abajo.</p>';
+            return;
+        }
 
         const puntos = JSON.parse(el.dataset.puntos || "[]");
         const centro: [number, number] = [12.124923801879, -86.23083114624];

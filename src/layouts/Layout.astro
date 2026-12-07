@@ -41,11 +41,12 @@ const ogImage = Astro.site
         <link rel="icon" type="image/svg+xml" href={logo.src} />
 
         <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap"
-            rel="stylesheet"
+            rel="preload"
+            href="/fonts/open-sans-latin.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
         />
 
         <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
@@ -70,7 +71,16 @@ const ogImage = Astro.site
         <meta name="twitter:image" content={ogImage} />
 
         <!-- Browser theme -->
-        <meta name="theme-color" content="#0658a4" />
+        <meta
+            name="theme-color"
+            content="#0658a4"
+            media="(prefers-color-scheme: light)"
+        />
+        <meta
+            name="theme-color"
+            content="#0a2b45"
+            media="(prefers-color-scheme: dark)"
+        />
 
         <slot name="head" />
     </head>

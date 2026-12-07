@@ -61,6 +61,15 @@ const title = `${servicio.title} — CONSULTICSA`;
             </div>
         </section>
 
+        {servicio.cierre && (
+            <section class="card mt-4 max-w-4xl border-transparent bg-dark text-dark-foreground">
+                <h2 class="text-sm font-bold uppercase tracking-[0.14em] text-accent">
+                    En resumen
+                </h2>
+                <p class="mt-3 leading-relaxed">{servicio.cierre}</p>
+            </section>
+        )}
+
         <nav
             aria-label="Acciones del servicio"
             class="mt-8 flex flex-wrap gap-3"

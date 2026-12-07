@@ -1,0 +1,76 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { servicios, type Service } from "../../data/servicios";
+
+export function getStaticPaths() {
+    return servicios.map((servicio) => ({
+        params: { slug: servicio.slug },
+        props: { servicio },
+    }));
+}
+
+interface Props {
+    servicio: Service;
+}
+
+const { servicio } = Astro.props;
+const title = `${servicio.title} — CONSULTICSA`;
+---
+
+<Layout title={title} description={servicio.intro}>
+    <div class="wrap pb-16 pt-10">
+        <a
+            href="/servicios/"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-hover"
+        >
+            <span aria-hidden="true">←</span> Volver a servicios
+        </a>
+
+        <header class="mt-8 max-w-4xl">
+            <p class="eyebrow">{servicio.eyebrow}</p>
+            <h1 class="mt-3 text-[clamp(2.25rem,5vw,3.5rem)] font-bold leading-[0.95] tracking-[-0.04em]">
+                {servicio.title}
+            </h1>
+            <p class="lede mt-5 max-w-2xl">{servicio.intro}</p>
+        </header>
+
+        {servicio.contexto && (
+            <section class="card mt-8 max-w-4xl">
+                <h2 class="text-sm font-bold uppercase tracking-[0.14em] text-brand">
+                    Qué ofrecemos
+                </h2>
+                <p class="mt-3 leading-relaxed text-muted-foreground">
+                    {servicio.contexto}
+                </p>
+            </section>
+        )}
+
+        <section class="mt-10 max-w-4xl">
+            <h2 class="text-sm font-bold uppercase tracking-[0.14em] text-brand">
+                Beneficios
+            </h2>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                {servicio.beneficios.map((beneficio) => (
+                    <article class="card">
+                        <h3 class="text-lg font-bold">{beneficio.titulo}</h3>
+                        <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+                            {beneficio.texto}
+                        </p>
+                    </article>
+                ))}
+            </div>
+        </section>
+
+        <nav
+            aria-label="Acciones del servicio"
+            class="mt-8 flex flex-wrap gap-3"
+        >
+            <a class="btn-primary" href="/contacto/">
+                Solicitar cotización
+            </a>
+            <a class="btn-secondary" href="/servicios/">
+                Ver todos los servicios
+            </a>
+        </nav>
+    </div>
+</Layout>

@@ -42,7 +42,7 @@ const marcas = orden.map((name) => ({
 
         <ul class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {marcas.map((marca) => (
-                <li class="flex min-h-28 items-center justify-center rounded-card border border-border bg-card p-5 drop-shadow-[0_25px_25px_rgba(0,0,0,0.01)]">
+                <li class="flex min-h-28 items-center justify-center rounded-card border border-border bg-card p-5 drop-shadow-[0_25px_25px_rgba(0,0,0,0.01)] transition duration-200 hover:-translate-y-1 hover:shadow-md hover:border-brand/30">
                     <img
                         src={marca.src}
                         alt={`Logo de ${marca.name}`}

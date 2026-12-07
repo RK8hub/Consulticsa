@@ -3,6 +3,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
   }
 
   body {
@@ -26,7 +29,16 @@
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[1200px];
+    padding-inline: max(1.25rem, env(safe-area-inset-left, 0px))
+      max(1.25rem, env(safe-area-inset-right, 0px));
+  }
+
+  @media (min-width: 40rem) {
+    .wrap {
+      padding-inline: max(2rem, env(safe-area-inset-left, 0px))
+        max(2rem, env(safe-area-inset-right, 0px));
+    }
   }
 
   .section {
@@ -71,6 +83,26 @@
 
   .field {
     @apply w-full rounded-field border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-brand focus:outline-none;
+  }
+
+  @media (pointer: coarse) {
+    .field {
+      font-size: 16px;
+    }
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  .site-header {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .site-footer {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   .prose-cs p {

@@ -73,7 +73,7 @@ const nav = [
             <a href="/contacto/" class="btn-primary hidden sm:inline-flex">
                 Contáctanos
             </a>
-            <details class="relative md:hidden">
+            <details class="relative md:hidden" data-menu>
                 <summary
                     class:list={[
                         "inline-flex h-10 cursor-pointer list-none items-center rounded-field border px-3 text-sm font-semibold marker:content-none",
@@ -104,6 +104,9 @@ const nav = [
                             {item.label}
                         </a>
                     ))}
+                    <a href="/contacto/" class="btn-primary mt-2 w-full">
+                        Contáctanos
+                    </a>
                     <div class="mt-2 border-t border-border px-3 py-2 flex justify-center">
                         <SocialLinks class="text-muted-foreground" />
                     </div>
@@ -123,4 +126,23 @@ const nav = [
         update();
         window.addEventListener("scroll", update, { passive: true });
     }
+
+    document.querySelectorAll<HTMLDetailsElement>("details[data-menu]").forEach((menu) => {
+        const close = () => (menu.open = false);
+
+        menu.addEventListener("click", (event) => {
+            if ((event.target as HTMLElement).closest("a")) close();
+        });
+
+        document.addEventListener("pointerdown", (event) => {
+            if (menu.open && !menu.contains(event.target as Node)) close();
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && menu.open) {
+                close();
+                menu.querySelector("summary")?.focus();
+            }
+        });
+    });
 </script>
